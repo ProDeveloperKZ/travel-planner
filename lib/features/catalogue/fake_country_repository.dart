@@ -232,7 +232,11 @@ class FakeCountryRepository implements CountryRepository {
   @override
   Future<CountriesResult> getAll({Future<void>? cancelTrigger}) async {
     await _guard(cancelTrigger);
-    return (items: List<Country>.unmodifiable(seedCountries), fromCache: false);
+    return (
+      items: List<Country>.unmodifiable(seedCountries),
+      fromCache: false,
+      savedAt: null,
+    );
   }
 
   @override

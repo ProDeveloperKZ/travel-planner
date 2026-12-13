@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 
 class StaleBanner extends StatelessWidget {
-  const StaleBanner({
-    super.key,
-    required this.onRetry,
-    this.detail = 'Showing saved countries while offline.',
-  });
+  const StaleBanner({super.key, required this.onRetry, this.savedAt, this.now});
 
   final VoidCallback onRetry;
-  final String detail;
+  final DateTime? savedAt;
+  final DateTime? now;
+
+  String get _detail {
+    final saved = savedAt;
+    if (saved == null) {
+      return 'Showing saved countries while offline.';
+    }
+    final minutes = (now ?? DateTime.now()).difference(saved).inMinutes;
+    if (minutes <= 0) return 'Saved just now · offline.';
+    if (minutes < 60) return 'Saved ${minutes}m ago · offline.';
+    final hours = minutes ~/ 60;
+    return 'Saved ${hours}h ago · offline.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +32,7 @@ class StaleBanner extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                detail,
+                _detail,
                 style: TextStyle(color: scheme.onTertiaryContainer),
               ),
             ),

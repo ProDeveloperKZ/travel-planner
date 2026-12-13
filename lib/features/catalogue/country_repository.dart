@@ -3,7 +3,11 @@ import '../../core/api/api_exception.dart';
 import 'countries_cache.dart';
 import 'country.dart';
 
-typedef CountriesResult = ({List<Country> items, bool fromCache});
+typedef CountriesResult = ({
+  List<Country> items,
+  bool fromCache,
+  DateTime? savedAt,
+});
 
 abstract interface class CountryRepository {
   Future<CountriesResult> getAll({Future<void>? cancelTrigger});
@@ -34,11 +38,15 @@ class HttpCountryRepository implements CountryRepository {
       );
       final fresh = _parseList(decoded, resource: 'countries');
       await _cache.save(fresh);
-      return (items: fresh, fromCache: false);
+      return (items: fresh, fromCache: false, savedAt: null);
     } on NoConnectionException {
-      final saved = await _cache.load();
-      if (saved == null) rethrow;
-      return (items: saved, fromCache: true);
+      final snapshot = await _cache.load();
+      if (snapshot == null) rethrow;
+      return (
+        items: snapshot.items,
+        fromCache: true,
+        savedAt: snapshot.savedAt,
+      );
     }
   }
 

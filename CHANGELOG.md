@@ -2,6 +2,11 @@
 
 All notable changes to Travel Planner are documented in this file.
 
+## [1.0.1] - 2026-12-13
+
+- Recorded `savedAt` timestamp inside `CountriesCache` and displayed cache age on `StaleBanner` when offline.
+- Added cache-age persistence verification tests and updated documentation with signed release artifacts and verification results.
+
 ## [1.0.0] - 2026-12-13
 
 - Implemented feature-first architecture (`core/`, `catalogue/`, `collection/`, `account/`) enforced by `tool/check_layers.sh`.

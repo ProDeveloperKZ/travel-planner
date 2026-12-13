@@ -71,7 +71,10 @@ class CatalogueScreen extends StatelessWidget {
           onSelected: (r) => unawaited(model.setRegion(r)),
         ),
         if (model.fromCache)
-          StaleBanner(onRetry: () => unawaited(model.load())),
+          StaleBanner(
+            savedAt: model.cacheSavedAt,
+            onRetry: () => unawaited(model.load()),
+          ),
         Expanded(child: _buildContent(context, model)),
       ],
     );
