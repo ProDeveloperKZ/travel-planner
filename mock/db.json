@@ -1,0 +1,64 @@
+{
+  "trips": [
+    {
+      "id": "1",
+      "title": "Cherry Blossom Kyoto",
+      "country": "Japan",
+      "countryCode": "JPN",
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-12",
+      "budget": 2400.0,
+      "status": "planned",
+      "rating": 5,
+      "notes": "JR Pass, Fushimi Inari early morning walk, Arashiyama bamboo grove."
+    },
+    {
+      "id": "2",
+      "title": "Rome & Florence Heritage",
+      "country": "Italy",
+      "countryCode": "ITA",
+      "startDate": "2027-05-14",
+      "endDate": "2027-05-21",
+      "budget": 1850.0,
+      "status": "booked",
+      "rating": 5,
+      "notes": "Colosseum timed entry and Uffizi Gallery morning slot."
+    },
+    {
+      "id": "3",
+      "title": "Seoul Street Food Week",
+      "country": "South Korea",
+      "countryCode": "KOR",
+      "startDate": "2026-10-05",
+      "endDate": "2026-10-11",
+      "budget": 1450.0,
+      "status": "completed",
+      "rating": 4,
+      "notes": "Gwangjang Market, Bukchon Hanok Village, Namsan evening view."
+    },
+    {
+      "id": "4",
+      "title": "Norwegian Fjords Cruise",
+      "country": "Norway",
+      "countryCode": "NOR",
+      "startDate": "2027-07-03",
+      "endDate": "2027-07-10",
+      "budget": 3100.0,
+      "status": "planned",
+      "rating": 5,
+      "notes": "Flamsbana railway and Geirangerfjord kayak tour."
+    },
+    {
+      "id": "5",
+      "title": "Cappadocia Balloon Weekend",
+      "country": "Turkey",
+      "countryCode": "TUR",
+      "startDate": "2026-09-18",
+      "endDate": "2026-09-22",
+      "budget": 980.0,
+      "status": "completed",
+      "rating": 5,
+      "notes": "Goreme sunrise launch and Uchisar castle sunset."
+    }
+  ]
+}
