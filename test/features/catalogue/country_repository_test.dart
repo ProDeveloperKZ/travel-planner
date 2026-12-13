@@ -130,6 +130,7 @@ void main() {
         final cached = await repo.getAll();
         expect(cached.fromCache, isTrue);
         expect(cached.items.single.alpha3Code, 'JPN');
+        expect(cached.savedAt, isNotNull);
       },
     );
   });

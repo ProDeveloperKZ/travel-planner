@@ -16,6 +16,7 @@ class CatalogueModel extends ChangeNotifier {
   ApiException? _error;
   List<Country> _items = const [];
   bool _fromCache = false;
+  DateTime? _cacheSavedAt;
   String _query = '';
   String _region;
   Timer? _debounce;
@@ -25,6 +26,7 @@ class CatalogueModel extends ChangeNotifier {
   ApiException? get error => _error;
   List<Country> get items => _items;
   bool get fromCache => _fromCache;
+  DateTime? get cacheSavedAt => _cacheSavedAt;
   String get query => _query;
   String get region => _region;
 
@@ -41,15 +43,18 @@ class CatalogueModel extends ChangeNotifier {
         '' => (
           items: await _repository.filterByRegion(_region),
           fromCache: false,
+          savedAt: null,
         ),
         _ => (
           items: await _repository.searchByName(trimmedQuery),
           fromCache: false,
+          savedAt: null,
         ),
       };
       if (id != _requestId) return;
       _items = result.items;
       _fromCache = result.fromCache;
+      _cacheSavedAt = result.savedAt;
     } on ApiException catch (e) {
       if (id != _requestId) return;
       _error = e;
