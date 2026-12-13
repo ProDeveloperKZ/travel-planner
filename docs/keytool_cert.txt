@@ -1,0 +1,45 @@
+$ apksigner verify --print-certs --verbose build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Rassul, OU=Mobile Dev, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+Signer #1 certificate SHA-256 digest: f4505fd6ac409f62e628e70e308508ff8b0b512c881ccffc6b86b15578acc4e0
+Signer #1 certificate SHA-1 digest: 5da2aa69ebad70d57c71eee3b7eea46962226a21
+Signer #1 certificate MD5 digest: b1cc0ac87eda05f0375edb2baa705cbd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 818f6935f4ecd3f2a53329c022192d27bf86cc84bf706440d1ac7d5e55bf772d
+Signer #1 public key SHA-1 digest: f6fd2e236ebaaf6772d5423278e407aee6a22947
+Signer #1 public key MD5 digest: 30a1db315218d1a194f5991f733d34c4
+
+$ keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab
+Signer #1:
+
+Certificate #1:
+Owner: CN=Rassul, OU=Mobile Dev, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+Issuer: CN=Rassul, OU=Mobile Dev, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+Serial number: 26fbc7639018e1ec
+Valid from: Sun Dec 13 14:47:12 GMT+05:00 2026 until: Thu Apr 30 14:47:12 GMT+05:00 2054
+Certificate fingerprints:
+	 SHA1: 5D:A2:AA:69:EB:AD:70:D5:7C:71:EE:E3:B7:EE:A4:69:62:22:6A:21
+	 SHA256: F4:50:5F:D6:AC:40:9F:62:E6:28:E7:0E:30:85:08:FF:8B:0B:51:2C:88:1C:CF:FC:6B:86:B1:55:78:AC:C4:E0
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 4B 02 0C 01 BA 92 CC EC   07 7D 40 F9 E7 AE F4 41  K.........@....A
+0010: 35 9B 8B 5D                                        5..]
+]
+]
+
+
