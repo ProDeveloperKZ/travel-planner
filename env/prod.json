@@ -1,0 +1,5 @@
+{
+  "CATALOGUE_HOST": "countries.dev",
+  "TRIPS_HOST": "api.travel-planner.rassul.kz",
+  "ENV": "prod"
+}
